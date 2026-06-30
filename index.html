@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Food Craving Hub | Premium Culinary Delights</title>
+    <style>
+        /* Base Themes & Reset */
+        :root {
+            --primary-color: #8c1c1c; /* Deep Elegant Crimson */
+            --secondary-color: #e5a93b; /* Warm Gold */
+            --dark-color: #222222;
+            --light-color: #fcfaf7;
+            --text-muted: #666666;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 15px;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .cta-nav {
+            background-color: var(--primary-color);
+            color: #fff !important;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .cta-nav:hover {
+            background-color: #6e1414;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: transform 0.3s, background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: #d19428;
+            transform: translateY(-2px);
+        }
+
+        /* Main Sections Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Category Selector / Tabs Filter */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        /* Menu Grid Layout */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .menu-category {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .menu-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+
+        .menu-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .menu-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        /* Extra Toppings Styling */
+        .toppings-box {
+            background-color: #fbf8f3;
+            border-left: 3px solid var(--secondary-color);
+            padding: 8px 12px;
+            margin-bottom: 15px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .toppings-title {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #444;
+            margin-bottom: 4px;
+        }
+
+        .toppings-list {
+            font-size: 12px;
+            color: #666;
+            list-style: none;
+        }
+
+        .order-btn-sm {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .order-btn-sm:hover {
+            background-color: #6e1414;
+        }
+
+        /* Order Form Section */
+        .order-section {
+            background-color: #f5ede4;
+        }
+
+        .order-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .review-stars {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .review-author {
+            font-weight: bold;
+            font-size: 15px;
+            color: var(--dark-color);
+        }
+
+        /* Footer & Info */
+        footer {
+            background-color: var(--dark-color);
+            color: #fff;
+            padding: 50px 20px 20px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 4px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #444;
+        }
+
+        .footer-col h3 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-col p, .footer-col ul {
+            color: #bbb;
+            font-size: 14px;
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            padding-top: 20px;
+        }
+
+        /* Responsiveness adjustments */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .order-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Craving<span>Hub</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#menu">Our Menu</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#order" class="cta-nav">Order Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Satisfy Your Deepest Cravings</h1>
+            <p>From authentic traditional spices to midnight street feasts, delivered blazing hot.</p>
+            <a href="#menu" class="btn-primary">Explore Menu</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="container">
+        <div class="section-title">
+            <h2>Explore Our Craft Menu</h2>
+        </div>
+
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterMenu('all')">All Delights</button>
+            <button class="tab-btn" onclick="filterMenu('desi')">Desi Flavors</button>
+            <button class="tab-btn" onclick="filterMenu('junk')">Junk Treats</button>
+            <button class="tab-btn" onclick="filterMenu('drinks')">Refreshing Drinks</button>
+            <button class="tab-btn" onclick="filterMenu('desserts')">Sweet Desserts</button>
+            <button class="tab-btn" onclick="filterMenu('midnight')">Midnight Deals</button>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Desi Food -->
+            <div class="menu-card item-category desi">
+                <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80" alt="Mutton Biryani" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-meta">
+                        <span class="menu-category">Desi Food</span>
+                        <span class="menu-price">$12.99</span>
+                    </div>
+                    <h3 class="menu-title">Shahi Mutton Biryani</h3>
+                    <p class="menu-desc">Fragrant basmati rice layered with tender marinated mutton, infusing aromatic premium saffron and traditional spices.</p>
+                    <div class="toppings-box">
+                        <div class="toppings-title">Optional Add-ons</div>
+                        <ul class="toppings-list">
+                            <li>• Extra Raita & Salad (+$1.00)</li>
+                            <li>• Extra Golden Roasted Potatoes (+$1.50)</li>
+                        </ul>
+                    </div>
+                    <a href="#order" class="order-btn-sm" onclick="selectItem('Shahi Mutton Biryani')">Order This</a>
+                </div>
+            </div>
+
+            <!-- Junk Food -->
+            <div class="menu-card item-category junk">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" alt="Monster Burger" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-meta">
+                        <span class="menu-category">Junk Food</span>
+                        <span class="menu-price">$9.50</span>
+                    </div>
+                    <h3 class="menu-title">The Loaded Monster Burger</h3>
+                    <p class="menu-desc">Double flame-grilled beef patties topped with melting cheddar, signature smoked BBQ sauce, onion rings, and crisp pickles.</p>
+                    <div class="toppings-box">
+                        <div class="toppings-title">Optional Add-ons</div>
+                        <ul class="toppings-list">
+                            <li>• Melted Cheese Lava Splash (+$2.00)</li>
+                            <li>• Crispy Turkey Bacon strips (+$1.75)</li>
+                        </ul>
+                    </div>
+                    <a href="#order" class="order-btn-sm" onclick="selectItem('The Loaded Monster Burger')">Order This</a>
+                </div>
+            </div>
+
+            <!-- Drinks -->
+            <div class="menu-card item-category drinks">
+                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80" alt="Mocktail" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-meta">
+                        <span class="menu-category">Drinks</span>
+                        <span class="menu-price">$4.25</span>
+                    </div>
+                    <h3 class="menu-title">Mint Citrus Cooler</h3>
+                    <p class="menu-desc">A refreshing blend of freshly crushed mint leaves, zesty key lime, and pure cane sugar syrup over crushed ice crystals.</p>
+                    <div class="toppings-box">
+                        <div class="toppings-title">Optional Add-ons</div>
+                        <ul class="toppings-list">
+                            <li>• Extra Fresh Mint Twists (+$0.50)</li>
+                            <li>• Chia Seed Infusion (+$0.75)</li>
+                        </ul>
+                    </div>
+                    <a href="#order" class="order-btn-sm" onclick="selectItem('Mint Citrus Cooler')">Order This</a>
+                </div>
+            </div>
+
+            <!-- Desserts -->
+            <div class="menu-card item-category desserts">
+                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=500&q=80" alt="Lava Cake" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-meta">
+                        <span class="menu-category">Desserts</span>
+                        <span class="menu-price">$6.99</span>
+                    </div>
+                    <h3 class="menu-title">Molten Chocolate Lava Dome</h3>
+                    <p class="menu-desc">Rich Belgian dark chocolate cake with a velvety warm liquid chocolate core that flows gracefully with your first spoon.</p>
+                    <div class="toppings-box">
+                        <div class="toppings-title">Optional Add-ons</div>
+                        <ul class="toppings-list">
+                            <li>• Vanilla Bean Ice Cream Scoop (+$1.50)</li>
+                            <li>• Toasted Almond Shavings (+$0.80)</li>
+                        </ul>
+                    </div>
+                    <a href="#order" class="order-btn-sm" onclick="selectItem('Molten Chocolate Lava Dome')">Order This</a>
+                </div>
+            </div>
+
+            <!-- Midnight Craving Deal -->
+            <div class="menu-card item-category midnight">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80" alt="Midnight Pizza Deal" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-meta">
+                        <span class="menu-category">Midnight Cravings Deal</span>
+                        <span class="menu-price">$14.99</span>
+                    </div>
+                    <h3 class="menu-title">Insomniac Pepperoni Combo</h3>
+                    <p class="menu-desc">Valid 11 PM - 4 AM only. A personal size classic thin crust Pepperoni Pizza served alongside seasoned potato wedges and a beverage.</p>
+                    <div class="toppings-box">
+                        <div class="toppings-title">Optional Add-ons</div>
+                        <ul class="toppings-list">
+                            <li>• Stuffed Stretchy Mozzarella Crust (+$2.50)</li>
+                            <li>• Spicy Jalapeno Overload (+$1.00)</li>
+                        </ul>
+                    </div>
+                    <a href="#order" class="order-btn-sm" onclick="selectItem('Insomniac Pepperoni Combo')">Order This</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section id="order" class="order-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Place Your Instant Order</h2>
+            </div>
+            <div class="order-container">
+                <form id="clientForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Delivery Location / Full Address</label>
+                        <input type="text" id="location" class="form-control" placeholder="Street number, Apartment, Block, City" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactNumber">Contact Number</label>
+                        <input type="tel" id="contactNumber" class="form-control" placeholder="+1 234 567 8900" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="selectedMeal">Selected Item / Extra Instructions</label>
+                        <input type="text" id="selectedMeal" class="form-control" placeholder="e.g. Shahi Mutton Biryani with extra roasted potatoes">
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; border-radius: 6px; font-size: 16px;">Confirm Order Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="container">
+        <div class="section-title">
+            <h2>Words From Our Food Lovers</h2>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"The Shahi Mutton Biryani was absolutely spectacular. It brought back authentic home flavors. Delivery was incredibly fast!"</p>
+                <div class="review-author">- Sophia Vance</div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Their Midnight Deals are a lifesaver for student study sessions. The pizza crust arrived beautifully crispy even at 2 AM!"</p>
+                <div class="review-author">- Liam K.</div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Outstanding presentation and clean ingredients. The chocolate lava cake is pure sin in a box. Highly recommended!"</p>
+                <div class="review-author">- Marcus Brodin</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact Details -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>CravingHub</h3>
+                <p>Bringing gourmet food, comforting street treats, and dynamic midnight combos straight to your doorstep with love and premium care.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Details</h3>
+                <ul>
+                    <li>📞 Phone: +1 (555) 839-2091</li>
+                    <li>📧 Email: support@cravinghub.com</li>
+                    <li>📍 Address: 742 culinary Boulevard, Food District, NY 10012</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Operating Hours</h3>
+                <ul>
+                    <li>Monday - Thursday: 11:00 AM - 1:00 AM</li>
+                    <li>Friday - Sunday: 11:00 AM - 4:00 AM</li>
+                    <li>(Midnight Deals active every day after 11 PM)</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 CravingHub. Built cleanly to be 100% responsive. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Interactive JS Functionality -->
+    <script>
+        function filterMenu(category) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const items = document.querySelectorAll('.item-category');
+            items.forEach(item => {
+                if(category === 'all') {
+                    item.style.display = 'flex';
+                } else {
+                    if(item.classList.contains(category)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        function selectItem(itemName) {
+            document.getElementById('selectedMeal').value = itemName + " (With extra toppings)";
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('fullName').value;
+            const loc = document.getElementById('location').value;
+            const contact = document.getElementById('contactNumber').value;
+            const meal = document.getElementById('selectedMeal').value;
+
+            alert(`Thank you, ${name}! Your order for "${meal || 'selected meals'}" is received. Our dispatch unit will connect shortly at ${contact} for confirmation.`);
+            document.getElementById('clientForm').reset();
+        }
+    </script>
+</body>
+</html>
